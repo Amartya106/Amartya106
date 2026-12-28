@@ -15,7 +15,9 @@ case $month in
 esac
 season=${1:-$season}
 
-cp "seasons/$season-banner.svg" banner.svg
-cp "seasons/$season-tools.svg" tools.svg
+for file in seasons/"$season"-*.svg; do
+  name=${file#seasons/"$season"-}
+  cp "$file" "$name"
+done
 echo "$season, checked $(TZ=Asia/Kolkata date +%Y-%m)" > seasons/current.txt
 echo "Season: $season"
