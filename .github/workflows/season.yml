@@ -1,0 +1,36 @@
+name: Change season
+
+on:
+  schedule:
+    - cron: "35 0 1 * *"   # 1st of each month, 06:05 in India
+  workflow_dispatch:
+    inputs:
+      season:
+        description: Season to show
+        type: choice
+        default: auto
+        options: [auto, spring, summer, monsoon, autumn, winter]
+
+permissions:
+  contents: write
+
+jobs:
+  season:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pick the season
+        env:
+          SEASON: ${{ inputs.season }}
+        run: |
+          if [ -z "$SEASON" ] || [ "$SEASON" = "auto" ]; then
+            bash season.sh
+          else
+            bash season.sh "$SEASON"
+          fi
+      - name: Commit if something changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add banner.svg tools.svg seasons/current.txt
+          git diff --cached --quiet || { git commit -m "Season: $(cut -d, -f1 seasons/current.txt)"; git push; }
