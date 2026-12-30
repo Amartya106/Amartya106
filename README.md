@@ -1,7 +1,7 @@
 <img src="banner.svg" width="100%" alt="Amartya Mishra: safety is all you need" />
 
 <p align="center">
-I'm an electrical engineering undergrad who likes systems that learn, and finding out where they break.<br>
+I'm an electrical engineering undergrad from IIT (BHU) Varanasi who likes systems that learn, and finding out where they break.<br>
 Most of my work is in reinforcement learning for robots, heading towards<br>
 multi-agent systems and how to keep them safe.
 </p>
