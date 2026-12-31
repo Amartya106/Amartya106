@@ -16,7 +16,7 @@ multi-agent systems and how to keep them safe.
 </p>
 
 <p align="center">
-Open to research internships. Say hi!
+Open to research internships and collaborations for projects. Say hi!
 </p>
 
 <p align="center">
