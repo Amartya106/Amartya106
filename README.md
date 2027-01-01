@@ -17,6 +17,7 @@ multi-agent systems and how to keep them safe.
 
 <p align="center">
 Open to research internships and collaborations for projects. Say hi!
+Also would be working on training an LLM from scratch (100M params as planned for now) over the next 6-8 months, open for collaboration on that!
 </p>
 
 <p align="center">
